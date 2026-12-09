@@ -1,5 +1,5 @@
-// Cicilan per bulan untuk rencana tabungan.
-// TODO Level 2: kembalikan ceil(lockedPrice / months), atau null kalau salah satunya kosong.
-export function monthlyInstallment(lockedPrice, months) { // eslint-disable-line no-unused-vars
-  return null;
+// Aturan yang sama dengan API: ceil(lockedPrice / months).
+export function monthlyInstallment(lockedPrice, months) {
+  if (!lockedPrice || !months) return null;
+  return Math.ceil(lockedPrice / months);
 }
