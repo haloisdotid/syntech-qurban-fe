@@ -1,4 +1,12 @@
-# qurban-fe
+# qurban-fe (mock-api branch)
+
+> **Backup branch.** The real API is down or the network is bad? This branch runs the same API **inside your browser** (`VITE_API_URL=mock`). Your code does not change: `api('/breeds?...')` works the same.
+>
+> Already working on another branch? Bring the mock with you:
+> ```bash
+> git checkout mock-api -- src/api/client.js src/api/mock.js src/api/mock-data.js .env.example
+> ```
+> Then set `VITE_API_URL=mock` in `.env`. Data resets on page reload.
 
 Frontend starter for the IT SYNTECH 2026 workshop. The **backend API is already running** (ask the facilitator for the URL). **The UI is already finished: you never touch a page or CSS.** You only fill in the logic (API calls, rules, state) marked `TODO`.
 

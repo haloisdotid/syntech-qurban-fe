@@ -1,7 +1,11 @@
-// Base URL comes from .env (VITE_API_URL). Every endpoint call goes through api().
-const BASE = import.meta.env?.VITE_API_URL ?? "http://localhost:3000";
+// Base URL comes from .env (VITE_API_URL).
+// VITE_API_URL=mock  -> use the in-browser fake API (src/api/mock.js), no network needed.
+import { mockApi } from "./mock.js";
+
+const BASE = import.meta.env?.VITE_API_URL ?? "mock";
 
 export async function api(path, options = {}) {
+  if (BASE === "mock") return mockApi(path, options);
   const res = await fetch(BASE + path, {
     headers: { "Content-Type": "application/json" },
     ...options,
