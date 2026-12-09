@@ -1,5 +1,5 @@
-// Monthly installment for the savings plan.
-// TODO Level 2: return ceil(lockedPrice / months), or null when either value is missing.
+// Cicilan per bulan untuk rencana tabungan.
+// TODO Level 2: kembalikan ceil(lockedPrice / months), atau null kalau salah satunya kosong.
 export function monthlyInstallment(lockedPrice, months) { // eslint-disable-line no-unused-vars
   return null;
 }

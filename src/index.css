@@ -22,8 +22,6 @@ h1 { font-size: 20px; margin: 4px 0 4px; }
 .btn { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .btn:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
 .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); margin-top: 8px; }
-.todo { border: 1.5px dashed var(--accent); background: var(--accent-bg); border-radius: 10px; padding: 12px; font-size: 13px; margin: 12px 0; }
-.todo strong { color: var(--accent); display: block; margin-bottom: 4px; }
 .error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px; border-radius: 10px; font-size: 13px; margin: 8px 0; }
 .field { display: block; margin: 10px 0; font-size: 13px; }
 .field input, .field select { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }

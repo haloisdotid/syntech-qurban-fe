@@ -1,6 +1,6 @@
 # qurban-fe
 
-Frontend starter for the IT SYNTECH 2026 workshop. The **backend API is already running** (ask the facilitator for the URL). You only write frontend code.
+Frontend starter for the IT SYNTECH 2026 workshop. The **backend API is already running** (ask the facilitator for the URL). **The UI is already finished: you never touch a page or CSS.** You only fill in the logic (API calls, rules, state) marked `TODO`.
 
 ## Docs and links
 - API (staging): https://qurban-api-staging.up.railway.app
@@ -14,7 +14,7 @@ cp .env.example .env        # then set VITE_API_URL to the API URL you were give
 npm install
 npm run dev                 # http://localhost:5173
 ```
-The page opens, but some parts show **TODO** boxes or red error messages. That is your work.
+The page opens, but some parts show red error messages such as `TODO Level 1: isi getAnimalTypes() ...`. That is your work. Every TODO is written in Indonesian.
 
 ## The case
 Buy a qurban animal in 3 steps. The price is **locked** at step 1 so the user knows the total from day one.
@@ -23,7 +23,7 @@ Buy a qurban animal in 3 steps. The price is **locked** at step 1 so the user kn
 |---|---|---|
 | 1 | `pages/purchase/SelectType.jsx` | Wireframe step 1 |
 | 2 (optional) | `pages/purchase/SelectLivestock.jsx` | Wireframe step 2 |
-| 3 | `pages/purchase/SavingsPlan.jsx` | Step 3 |
+| 3 | `pages/purchase/SavingsPlan.jsx` | Wireframe step 3 |
 
 ## Project map = artifact map
 ```
@@ -35,16 +35,18 @@ src/
 ├─ utils/price.js                  locked price rule
 ├─ utils/installment.js            monthly installment
 ├─ store/PurchaseContext.jsx       user flow state: step 1-3
-└─ pages/purchase/                 wireframes
+└─ pages/purchase/                 wireframes (UI done, do not edit)
 ```
-Endpoints are documented in the API docs page you were given. Search the code for `TODO` to find every task.
+Endpoints are documented in the API docs page you were given. Search the code for `TODO` to find every task. **Do not edit `pages/` or `index.css`.**
 
 ## Missions
-| Level | Goal | Where to look |
+| Level | Goal | Where to look (logic only) |
 |---|---|---|
-| 1 · Consume | Show animal types and breeds from the API with the locked price. Changing the animal type resets the breed. Lanjut is disabled until a breed is picked. | `api/livestock.js`, `utils/price.js`, `store/PurchaseContext.jsx`, `SelectType.jsx` |
-| 2 · Build | Savings plan form: target date, months (1–12), monthly installment, then POST purchase + savings plan. | `api/purchases.js`, `utils/installment.js`, `SavingsPlan.jsx` |
-| 3 · Bonus | Livestock list with filters (price, weight, age), search by code, and a working "Pilih & Lanjut". | `api/livestock.js`, `SelectLivestock.jsx` |
+| 1 · Consume | Show animal types and breeds from the API. Compute the locked price. Changing the animal type resets the breed. | `api/livestock.js` (`getAnimalTypes`, `getBreeds`), `utils/price.js`, `store/PurchaseContext.jsx` |
+| 2 · Build | Save the plan: POST purchase + savings plan, and compute the monthly installment. | `api/purchases.js`, `utils/installment.js` |
+| 3 · Bonus | Livestock list with filters (price, weight, age) and search by code. | `api/livestock.js` (`getLivestock`) |
+
+Finished = the red `TODO` messages are gone and the 3 steps work end to end, including the "Lewati" path.
 
 ## Ground rules
 1. Write the **user story + acceptance criteria** (Given–When–Then) before you open an AI assistant.
@@ -54,7 +56,7 @@ Endpoints are documented in the API docs page you were given. Search the code fo
 
 ## Prompt template
 ```
-Implement <file> (Wireframe <step>).
+Implement <function> in <file> (Wireframe <step>).
 Data: <endpoint(s)> (<ERD table>).
 Rules: <business rule, e.g. locked price>.
 Acceptance criteria:

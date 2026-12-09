@@ -1,4 +1,4 @@
-// User flow state for Step 1-3. Changing an earlier choice must reset the later ones.
+// State alur Langkah 1-3. Mengubah pilihan sebelumnya harus mereset pilihan sesudahnya.
 import { createContext, useContext, useState } from "react";
 import { lockedPrice as computeLockedPrice } from "../utils/price.js";
 
@@ -12,7 +12,7 @@ export function PurchaseProvider({ children }) {
 
   function selectAnimalType(type) {
     setAnimalType(type);
-    // TODO Level 1: changing the animal type must reset the chosen breed and livestock.
+    // TODO Level 1: ganti jenis hewan harus mereset ras dan ternak yang sudah dipilih.
   }
   function selectBreed(b) {
     setBreed(b);

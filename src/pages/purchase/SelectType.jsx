@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import StepShell from "../../components/StepShell.jsx";
 import LockedPriceBar from "../../components/LockedPriceBar.jsx";
-import TodoBox from "../../components/TodoBox.jsx";
-import { getAnimalTypes } from "../../api/livestock.js";
+import { getAnimalTypes, getBreeds } from "../../api/livestock.js";
 import { usePurchase } from "../../store/PurchaseContext.jsx";
 import { rupiah } from "../../utils/format.js";
 
@@ -19,9 +18,12 @@ export default function SelectType() {
     getAnimalTypes().then(setAnimalTypes).catch((e) => setError(e.message));
   }, []);
 
-  // TODO Level 1: load the breeds when animalType changes (getBreeds(animalType.id)); clear them when none is picked.
+  useEffect(() => {
+    if (!animalType) { setBreeds([]); return; }
+    getBreeds(animalType.id).then(setBreeds).catch((e) => setError(e.message));
+  }, [animalType]);
 
-  const canContinue = true; // TODO Level 1: Lanjut stays disabled until a breed is picked.
+  const canContinue = Boolean(breed);
 
   return (
     <StepShell
@@ -44,7 +46,6 @@ export default function SelectType() {
 
       <div className="section-label">{animalType ? `Ras: ${breeds.length} pilihan untuk ${animalType.name}` : "Ras"}</div>
       {!animalType && <p className="muted small">Pilih spesies dulu untuk melihat pilihan ras dan harganya.</p>}
-      {animalType && breeds.length === 0 && !error && <TodoBox level={1}>Ras belum tampil. Isi efek untuk memuat ras dari API.</TodoBox>}
       {breeds.map((b) => (
         <button key={b.id} className={"breed" + (breed?.id === b.id ? " selected" : "")} onClick={() => selectBreed(b)}>
           <span>{b.name}<small>{b.minWeightKg}–{b.maxWeightKg} kg</small></span>
