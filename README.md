@@ -70,6 +70,3 @@ git checkout solution/level-2   # Level 1 + 2 done
 git checkout solution/full      # everything
 ```
 To go back: `git checkout main`. Commit or stash your work before switching.
-
-## `backend/` (facilitator only)
-The workshop API source lives in `backend/` and is already deployed. **Attendees do not need it and should not edit it.** To run it locally: `cd backend && npm install && npm start` (http://localhost:3000), then set `VITE_API_URL=http://localhost:3000`.
