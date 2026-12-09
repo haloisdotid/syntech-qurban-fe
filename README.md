@@ -2,6 +2,11 @@
 
 Frontend starter for the IT SYNTECH 2026 workshop. The **backend API is already running** (ask the facilitator for the URL). You only write frontend code.
 
+## Docs and links
+- API (staging): https://qurban-api-staging.up.railway.app
+- API docs (Notion): https://app.notion.com/p/431bc42a8b7f812799d1c403b1ecc357
+- Hashtag: #ITSYNTECH2026
+
 ## Setup (10 minutes)
 ```bash
 git clone <this repo> && cd qurban-fe
@@ -65,3 +70,6 @@ git checkout solution/level-2   # Level 1 + 2 done
 git checkout solution/full      # everything
 ```
 To go back: `git checkout main`. Commit or stash your work before switching.
+
+## `backend/` (facilitator only)
+The workshop API source lives in `backend/` and is already deployed. **Attendees do not need it and should not edit it.** To run it locally: `cd backend && npm install && npm start` (http://localhost:3000), then set `VITE_API_URL=http://localhost:3000`.
