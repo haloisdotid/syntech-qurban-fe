@@ -12,7 +12,8 @@ export function PurchaseProvider({ children }) {
 
   function selectAnimalType(type) {
     setAnimalType(type);
-    // TODO Level 1: ganti jenis hewan harus mereset ras dan ternak yang sudah dipilih.
+    setBreed(null);
+    setLivestock(null);
   }
   function selectBreed(b) {
     setBreed(b);

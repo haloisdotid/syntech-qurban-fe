@@ -1,8 +1,5 @@
-// Aturan harga dikunci.
-// TODO Level 1: kembalikan harga yang dikunci.
-//   - ternak dipilih          -> harga ternak itu (livestock.price)
-//   - dilewati ("Lewati")     -> harga standar ras (breed.standardPrice)
-//   - belum ada ras           -> null
-export function lockedPrice(breed, livestock) { // eslint-disable-line no-unused-vars
-  return null;
+// Aturan harga dikunci: ternak dipilih -> harga ternak itu; dilewati ("Lewati") -> harga standar ras.
+export function lockedPrice(breed, livestock) {
+  if (!breed) return null;
+  return livestock ? livestock.price : breed.standardPrice;
 }
